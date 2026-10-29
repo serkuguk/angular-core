@@ -62,6 +62,10 @@ export const routes: Routes = [
     ]
   },
   {
+    path: 'ui-preview',
+    loadComponent: () => import('@pages/ui-preview/ui-preview.component').then(c => c.UiPreviewComponent),
+  },
+  {
     path: '**',
     canActivate: [loggedGuard],
     loadComponent: () => import('@pages/notfound-page/notfound-page.component').then(c => c.NotfoundPageComponent)

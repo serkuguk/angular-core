@@ -7,7 +7,7 @@ import {getUser, logOut, State} from "@pages/auth";
 //Stor
 import {select, Store} from "@ngrx/store";
 import {AvatarComponent} from "springest";
-import {DatePickerModule} from "primeng/datepicker";
+import {DatePickerModule} from "@openng/optimus-ui/datepicker";
 import {Observable} from "rxjs";
 
 @Component({

@@ -26,8 +26,8 @@ import {basicExampleFeature} from "@pages/basic-example/store/basic-example.redu
 import {ENV} from "@core/tokens/environment.token";
 import {TablesService} from "@pages/basic-example/components/tables/services/tables.service";
 import {SelectorsService} from "@pages/basic-example/components/selectors/services/selectors.service";
-import {providePrimeNG} from "primeng/config";
-import Aura from '@primeuix/themes/aura';
+import {provideOptimus} from "@openng/optimus-ui/config";
+import Aura from '@openng/optimus-ui-themes/aura';
 import {NgxPermissionsModule} from "ngx-permissions";
 import { GLOBAL_SHARED_STORE_PROVIDERS } from "@shared/services/global-shared.service";
 import {AUTH_UNAUTHORIZED} from '@core/tokens/auth-unauthorized.token';
@@ -79,7 +79,9 @@ const MODULE_PROVIDERS = [
 
 // ---------- Angular features ----------
 const ANGULAR_PROVIDERS = [
-    providePrimeNG({
+    provideOptimus({
+        // Keep vendor overlays above the fixed header (9998) and sidenav (9999).
+        zIndex: {modal: 11000, overlay: 10000, menu: 10000, tooltip: 11000},
         theme: {
             preset: Aura,
         },

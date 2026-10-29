@@ -38,14 +38,14 @@ export class SelectorsComponent implements OnInit {
   protected readonly multiSelectOptions = computed(() => [
     { label: 'Angular', value: 'angular' },
     { label: 'RxJS', value: 'rxjs' },
-    { label: 'PrimeNG', value: 'primeng' },
+    { label: 'OptimusUI', value: 'optimus-ui' },
     { label: 'NgRx', value: 'ngrx' }
   ]);
   public countries = signal<Observable<BasicDataInterface[]> | []>([]);
   public basicDropdownData$: Observable<BasicDataInterface[] | null> | undefined;
   private store: Store = inject(Store);
   protected isInline = signal<boolean>(true);
-  protected readonly selectedStacks = signal<Value[]>(['angular', 'primeng']);
+  protected readonly selectedStacks = signal<Value[]>(['angular', 'optimus-ui']);
 
   ngOnInit(): void {
 
