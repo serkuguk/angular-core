@@ -8,9 +8,9 @@
           <button type="button" (click)="hundleClick(item)" [ngClass]="getActiveClass(item)" class="sublevel-nav-link"
                   [attr.aria-expanded]="item.expanded ?? false"
                   [attr.aria-label]="('SIDENAV_SUB.' + item.label) | translate">
-            <i class="sublevel-link-icon fa fa-circle"></i>
+            <i class="sublevel-link-icon" [class]="item.icon || 'fal fa-circle'"></i>
             @if (collapsed()) {
-              <span class="sublevel-link-text" animate.enter="nav-fade-enter" animate.leave="nav-fade-leave" translate>{{'SIDENAV_SUB.' + item.label}}</span>
+              <span class="sublevel-link-text" animate.enter="nav-fade-enter" animate.leave="nav-fade-leave" [translate]="'SIDENAV_SUB.' + item.label"></span>
             }
             @if (item.items && collapsed()) {
               <i class="menu-collapse-icon" [ngClass]="!item.expanded ? 'fal fa-angle-right':'fal fa-angle-down'"></i>
@@ -24,9 +24,9 @@
              class="sublevel-nav-link"
              (click)="onClose.emit()"
              [attr.aria-label]="('SIDENAV_SUB.' + item.label) | translate">
-                <i class="sublevel-link-icon fa fa-circle"></i>
+                <i class="sublevel-link-icon" [class]="item.icon || 'fal fa-circle'"></i>
                 @if (collapsed()) {
-                  <span class="sublevel-link-text" animate.enter="nav-fade-enter" animate.leave="nav-fade-leave" translate>{{'SIDENAV_SUB.' + item.label}}</span>
+                  <span class="sublevel-link-text" animate.enter="nav-fade-enter" animate.leave="nav-fade-leave" [translate]="'SIDENAV_SUB.' + item.label"></span>
                 }
             </a>
         }

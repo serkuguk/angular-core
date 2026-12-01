@@ -1,49 +1,23 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {ChartsComponent} from 'springest';
-import {ChartData} from './interface/chart-data.interface';
 
 @Component({
   selector: 'charts-example',
+  imports: [ChartsComponent, TranslatePipe],
   templateUrl: './charts-example.component.html',
   styleUrl: './charts-example.component.scss',
-  imports: [
-    ChartsComponent
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartsExampleComponent {
-  protected readonly chartData: ChartData = {
-    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+  private readonly copy = toSignal(inject(TranslateService).stream('CATALOG'), {initialValue: {}});
+  readonly chartData = computed(() => ({
+    labels: [this.copy().q1, this.copy().q2, this.copy().q3, this.copy().q4],
     datasets: [
-      {
-        label: 'Sales',
-        data: [540, 325, 702, 620],
-        backgroundColor: [
-          'rgba(249, 115, 22, 0.2)',
-          'rgba(6, 182, 212, 0.2)',
-          'rgba(107, 114, 128, 0.2)',
-          'rgba(139, 92, 246, 0.2)'
-        ],
-        borderColor: [
-          'rgb(249, 115, 22)',
-          'rgb(6, 182, 212)',
-          'rgb(107, 114, 128)',
-          'rgb(139, 92, 246)'
-        ],
-        borderWidth: 1
-      }
-    ]
-  };
-
-  protected readonly chartOptions = {
-    maintainAspectRatio: false,
-    aspectRatio: 0.8,
-    plugins: {
-      legend: {
-        labels: {
-          color: '#495057'
-        }
-      }
-    }
-  };
+      {label: this.copy().revenue, data: [54, 68, 61, 89], backgroundColor: ['#168699', '#4978b8', '#e7aa44', '#7b719f'], borderColor: ['#fff'], borderWidth: 2},
+      {label: this.copy().target, data: [60, 65, 70, 80], backgroundColor: ['#93cbd1', '#a8bedf', '#f0d7a9', '#c4bfd5'], borderColor: ['#fff'], borderWidth: 2},
+    ],
+  }));
+  readonly chartOptions = {maintainAspectRatio: false, plugins: {legend: {labels: {color: '#52657a'}}}, scales: {y: {beginAtZero: true}}};
 }

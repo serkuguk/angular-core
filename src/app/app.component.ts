@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, DestroyRef, HostListener, inject, OnInit, Renderer2, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, DestroyRef, HostListener, inject, OnInit, Renderer2, signal} from '@angular/core';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {Observable} from "rxjs";
 import {ISideNavToggle} from '@layouts/components/sidenav/interfaces/side-nav-toggle.interface';
@@ -13,6 +13,7 @@ import {FooterComponent} from "@layouts/components/footer/footer.component";
 import {SidenavComponent} from "@layouts/components/sidenav/components/sidenav/sidenav.component";
 import {filter} from "rxjs/operators";
 import {NavigationEnd, Router} from "@angular/router";
+import {PetalLoaderComponent} from "@shared/components";
 
 @Component({
     selector: 'app-root',
@@ -22,6 +23,7 @@ import {NavigationEnd, Router} from "@angular/router";
         HeaderComponent,
         BodyComponent,
         FooterComponent,
+        PetalLoaderComponent,
     ],
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
@@ -37,6 +39,9 @@ export class AppComponent implements OnInit {
     private readonly renderer = inject(Renderer2);
     private readonly destroyRef = inject(DestroyRef);
     public isAuthenticated$: Observable<boolean> | undefined;
+    // TEMP: держим лоадер 10с после загрузки для проверки. Вернуть: computed(() => !!this.router.currentNavigation())
+    public isNavigating = signal(true);
+    private readonly tempLoaderTimer = setTimeout(() => this.isNavigating.set(false), 10000);
 
     @HostListener('window:resize')
     public onWindowResize(): void {

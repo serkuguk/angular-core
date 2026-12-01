@@ -1,20 +1,20 @@
 import {ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, OnInit, signal} from '@angular/core';
 import {languages, userItems} from './header-dummy-data';
 import {AsyncPipe, NgClass} from "@angular/common";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import {TranslateDirective, TranslateService} from "@ngx-translate/core";
 import {getUser, logOut, State} from "@pages/auth";
 
 //Stor
 import {select, Store} from "@ngrx/store";
 import {AvatarComponent} from "springest";
-import {DatePickerModule} from "primeng/datepicker";
+import {DatePickerModule} from "@openng/optimus-ui/datepicker";
 import {Observable} from "rxjs";
 
 @Component({
     selector: 'app-user-panel',
     imports: [
         NgClass,
-        TranslateModule,
+        TranslateDirective,
         AsyncPipe,
         AvatarComponent,
         DatePickerModule
@@ -32,10 +32,11 @@ export class UserPanelComponent implements OnInit {
     public languages = languages;
     public userItems = userItems;
     public showPanel = signal<boolean>(false);
+    public lang = signal<string>(this.translate.getCurrentLang() ?? 'sp');
     private elementRef = inject(ElementRef);
 
     ngOnInit(): void {
-        this.translate.setDefaultLang('sp');
+        this.translate.setFallbackLang('sp');
         this.selectedLanguage = this.languages[0];
         this.userData$ = this.store.pipe(select(getUser));
     }
@@ -58,6 +59,11 @@ export class UserPanelComponent implements OnInit {
         if (typeof this[methodName] === 'function') {
             (this[methodName] as Function).apply(this);
         }
+    }
+
+    public useLang(lang: string): void {
+        this.translate.use(lang);
+        this.lang.set(lang);
     }
 
     public logout(): void {

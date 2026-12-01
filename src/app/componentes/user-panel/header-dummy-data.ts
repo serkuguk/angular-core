@@ -13,12 +13,12 @@ export const languages = [
 
 export const userItems = [
   {
-    icon: 'fa-regular fa-user',
+    icon: 'fa-solid fa-user',
     label: 'PROFILE',
     userEvent: 'profile'
   },
   {
-    icon: 'fa-solid fa-gear',
+    icon: 'fa-solid fa-sliders',
     label: 'SETTINGS',
     userEvent: 'settings'
   },
@@ -28,7 +28,7 @@ export const userItems = [
     userEvent: 'profile'
   },
   {
-    icon: 'fa-solid fa-right-from-bracket',
+    icon: 'fa-solid fa-arrow-right-from-bracket',
     label: 'LOGOUT',
     userEvent: 'logout'
   },

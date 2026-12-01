@@ -16,23 +16,32 @@
 
   @if (showPanel()) {
     <div class="overlay overlay-user overlay-fall">
+      <div class="overlay-user__head">
+        <span class="overlay-user__avatar">
+          <i class="fa-solid fa-user"></i>
+        </span>
+        <span class="overlay-user__name">{{ (userData$ | async)?.username }}</span>
+      </div>
+
       <ul>
         @for (item of userItems; track $index) {
-          <li>
+          <li [class.danger]="item.userEvent === 'logout'">
             <button type="button" (click)="executeUserEvent(item.userEvent)">
-              <i class="icon" [ngClass]="item.icon"></i>
-              <span translate>{{ 'USER_PANEL.' + item.label }}</span>
+              <span class="icon">
+                <i [ngClass]="item.icon"></i>
+              </span>
+              <span [translate]="'USER_PANEL.' + item.label"></span>
             </button>
           </li>
         }
       </ul>
-      <div class="language">
-        <button type="button" (click)="translate.use('sp')" aria-label="Cambiar idioma a español">
-          <span>{{ 'Spain' }}</span>
+
+      <div class="language" role="group">
+        <button type="button" [class.active]="lang() === 'sp'" (click)="useLang('sp')">
+          <span [translate]="'BUTTON.LANG.SP'"></span>
         </button>
-        |
-        <button type="button" (click)="translate.use('en')" aria-label="Switch language to English">
-          <span>{{ 'English' }}</span>
+        <button type="button" [class.active]="lang() === 'en'" (click)="useLang('en')">
+          <span [translate]="'BUTTON.LANG.EN'"></span>
         </button>
       </div>
     </div>

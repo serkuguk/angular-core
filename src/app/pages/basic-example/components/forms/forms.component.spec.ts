@@ -1,5 +1,6 @@
+import {readFileSync} from 'node:fs';
 import {TestBed} from '@angular/core/testing';
-import {TranslateModule} from '@ngx-translate/core';
+import {provideTranslateService, TranslateService} from '@ngx-translate/core';
 import {FormsComponent} from './forms.component';
 
 describe('FormsComponent with the packaged select', () => {
@@ -8,9 +9,14 @@ describe('FormsComponent with the packaged select', () => {
   }));
   afterAll(() => Reflect.deleteProperty(window, 'matchMedia'));
 
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [FormsComponent, TranslateModule.forRoot()],
-  }));
+  beforeEach(() => { TestBed.configureTestingModule({
+    imports: [FormsComponent],
+    providers: [provideTranslateService()],
+  });
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('en', JSON.parse(readFileSync('src/assets/i18n/en.json', 'utf8')));
+    translate.use('en');
+  });
 
   it('stores LEGAL as a string and displays the INN field after a real option click', async () => {
     const fixture = TestBed.createComponent(FormsComponent);

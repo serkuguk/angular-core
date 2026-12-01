@@ -1,27 +1,17 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
-import {CommonModule} from "@angular/common";
-
-import {TranslateModule} from "@ngx-translate/core";
-import {CheckboxComponent} from "springest";
-
+import {ChangeDetectionStrategy, Component, signal} from '@angular/core';
+import {TranslatePipe} from '@ngx-translate/core';
+import {ButtonComponent, CheckboxComponent, ToggleComponent} from 'springest';
 
 @Component({
-    selector: 'show-button',
-    providers: [],
-  imports: [
-    CommonModule,
-    TranslateModule,
-    CheckboxComponent
-  ],
-    templateUrl: './buttons.component.html',
-    styleUrls: ['./buttons.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'show-button',
+  imports: [TranslatePipe, ButtonComponent, CheckboxComponent, ToggleComponent],
+  templateUrl: './buttons.component.html',
+  styleUrl: './buttons.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ButtonsComponent{
-    esMenorEdad: boolean = false;
-
-    onCheckboxChanged(value: boolean): void {
-        console.log('Checkbox value changed:', value);
-        console.log('Es menor de edad:', this.esMenorEdad);
-    }
+export class ButtonsComponent {
+  readonly clicks = signal(0);
+  readonly checked = signal(false);
+  readonly enabled = signal(true);
+  readonly loading = signal(false);
 }

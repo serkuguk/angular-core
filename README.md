@@ -2,15 +2,15 @@
 
 Angular Enterprise Application
 
-- Angular version 21.2
+- Angular version 22.2
 - RxJS version 7
-- TypeScript version 5.9
+- TypeScript version 6.0
 - Arquitectura standalone components (sin NgModules)
 - Detección de cambios sin zonas (zoneless change detection)
 
 ## Instalación y validación
 
-Node.js 22.13+ y pnpm 10.12.3. La biblioteca se distribuye como paquete público [`springest@0.1.1`](https://www.npmjs.com/package/springest/v/0.1.1) en npm. La aplicación fija la versión 0.1.1 y no necesita un proyecto vecino ni un tarball local.
+Node.js 22.22.3+ o 24.15+ y pnpm 10.12.3. Para esta vista previa, la aplicación instala `springest@0.4.0` desde el archivo local `../springest-ui/springest-0.4.0.tgz`; genera primero ese archivo con `pnpm run pack` en el proyecto vecino. No se publica en npm.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -20,13 +20,7 @@ pnpm ng build --configuration production
 node node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js -p tsconfig.app.json --noEmit
 ```
 
-Para instalar la biblioteca en otro proyecto:
-
-```bash
-npm install springest@0.1.1 primeng@^21.1.0 @ngx-translate/core@^15.0.0 chart.js@^4.5.0
-```
-
-Angular common/core/forms y RxJS son peer dependencies. La biblioteca usa Signal Forms de Angular 21; las importaciones son `from 'springest'`.
+El paquete local `springest@0.4.0` usa Signal Forms con Angular 22.2 y OptimusUI 2.0.2. Angular CDK/common/core/forms/platform-browser/router, RxJS, ngx-translate 18 y Chart.js son peer dependencies; el manifiesto de esta aplicación ya las incluye.
 
 ## Production API y compilación
 
@@ -315,10 +309,10 @@ import { AutoMapper } from '@shared/utils';          // en lugar de '../../../sh
 
 ### Librerías de Componentes UI
 
-**PrimeNG** - https://primeng.org/
+**OptimusUI 2** - https://optimus.openng.org/
 - Biblioteca principal de componentes UI
 - Tema Aura configurado en `app.config.ts`
-- Iconos: `primeicons` package
+- Iconos: `@openng/icons` package
 
 **Taiga UI** - https://taiga-ui.dev/
 - Componentes UI complementarios
@@ -537,3 +531,17 @@ globalStore.updateStore('cart', cart => [...cart, newItem]);
 - Refresh automático de tokens
 - Guards en rutas protegidas
 - Validación de inputs con directivas personalizadas
+
+## Vista previa local de springest 0.4.0
+
+El proyecto instala `springest` desde `../springest-ui/springest-0.4.0.tgz`, sin publicar en npm.
+Primero genera el archivo en el repositorio vecino con `pnpm run pack`. Después ejecuta aquí:
+
+```bash
+pnpm install
+pnpm start
+```
+
+Abre [la galería local](http://localhost:4200/ui-preview). No necesita iniciar sesión ni un backend: usa datos locales para probar Signal Forms, validación, foco, diálogos, notificaciones, tablas, stepper, gráficos e iconos con Aura. Las rutas protegidas mantienen sus guards.
+
+Si recompilas la biblioteca, vuelve a generar el archivo y ejecuta `pnpm update springest` para instalar el paquete actualizado.

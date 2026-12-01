@@ -1,189 +1,153 @@
-<h2>Stepper Control Example</h2>
-
-<div class="stepper-container">
-  <!-- Basic Horizontal Stepper with Reactive Forms -->
-  <div class="stepper-example">
-    <h3>Horizontal Stepper (with Form Validation)</h3>
-    <form>
-      <app-stepper-control
-        [steps]="stepperSteps()"
-        [linear]="false"
-        [orientation]="'horizontal'"
-        [showNavigation]="true"
-        [backLabel]="'Previous'"
-        [nextLabel]="'Continue'"
-        [finishLabel]="'Submit'"
-        [formControl]="stepperControl"
-        (stepChange)="onStepChange($event)"
-        (complete)="onStepperComplete()">
-
-        <!-- Step 1: Personal Information -->
-        <ng-template appStepperStep [step]="0">
-          <div class="step-form">
-            <h4>Personal Information</h4>
-            <p>Enter your personal details in this step.</p>
-
-            <div class="form-group">
-              <app-form-field label="Full Name"
-                              [field]="personalInfoGroup.fullName"
-                              [required]="true">
-                <app-basic-input [formField]="personalInfoGroup.fullName"
-                                 [placeholder]="'John Doe'"></app-basic-input>
-              </app-form-field>
-            </div>
-
-            <div class="form-group">
-              <app-form-field label="Email"
-                              [field]="personalInfoGroup.email"
-                              [required]="true">
-                <app-basic-input [formField]="personalInfoGroup.email"
-                                 [placeholder]="'john@example.com'"></app-basic-input>
-              </app-form-field>
-            </div>
-          </div>
-        </ng-template>
-
-        <!-- Step 2: Address Details -->
-        <ng-template appStepperStep [step]="1">
-          <div class="step-form">
-            <h4>Address Details</h4>
-            <p>Provide your address information.</p>
-
-            <div class="form-group">
-              <app-form-field label="Street Address"
-                              [field]="addressDetailsGroup.streetAddress"
-                              [required]="true">
-                <app-basic-input [formField]="addressDetailsGroup.streetAddress"
-                                 [placeholder]="'123 Main St'"></app-basic-input>
-              </app-form-field>
-            </div>
-
-            <div class="form-group">
-              <app-form-field label="City"
-                              [field]="addressDetailsGroup.city"
-                              [required]="true">
-                <app-basic-input [formField]="addressDetailsGroup.city"
-                                 [placeholder]="'New York'"></app-basic-input>
-              </app-form-field>
-            </div>
-
-            <div class="form-group">
-              <app-form-field label="Postal Code"
-                              [field]="addressDetailsGroup.postalCode"
-                              [required]="true"
-                              [patternError]="'Please enter a valid postal code (e.g., 12345 or 12345-6789)'">
-                <app-basic-input [formField]="addressDetailsGroup.postalCode"
-                                 [placeholder]="'10001'"></app-basic-input>
-              </app-form-field>
-            </div>
-          </div>
-        </ng-template>
-
-        <!-- Step 3: Review & Submit -->
-        <ng-template appStepperStep [step]="2">
-          <div class="step-form">
-            <h4>Review & Submit</h4>
-            <p>Please review your information before submitting.</p>
-
-            <div class="review-summary">
-              <div class="review-section">
-                <h5>Personal Information</h5>
-                <p><strong>Full Name:</strong> {{ personalInfoGroup.fullName().value() || 'Not provided' }}</p>
-                <p><strong>Email:</strong> {{ personalInfoGroup.email().value() || 'Not provided' }}</p>
-              </div>
-
-              <div class="review-section">
-                <h5>Address Details</h5>
-                <p><strong>Street Address:</strong> {{ addressDetailsGroup.streetAddress().value() || 'Not provided' }}</p>
-                <p><strong>City:</strong> {{ addressDetailsGroup.city().value() || 'Not provided' }}</p>
-                <p><strong>Postal Code:</strong> {{ addressDetailsGroup.postalCode().value() || 'Not provided' }}</p>
-              </div>
-
-              @if (!stepperFormGroup().valid()) {
-                <div class="alert alert-warning">
-                  <strong>Warning:</strong> Please complete all required fields before submitting.
-                </div>
-              } @else {
-                <div class="alert alert-success">
-                  <strong>Ready to Submit:</strong> All information is complete and valid.
-                </div>
-              }
-            </div>
-          </div>
-        </ng-template>
-
-      </app-stepper-control>
-    </form>
-  </div>
-
-  <!-- Vertical Stepper Example (Simplified) -->
-  <div class="stepper-example">
-    <h3>Vertical Stepper (Linear Mode - Simple Example)</h3>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.stepper.title' | translate }}</h2>
+  <p>{{ 'CATALOG.stepperCopy' | translate }}</p>
+</header>
+<div class="demo-stack">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.horizontal' | translate }}</h3>
+    <p>{{ 'CATALOG.horizontalCopy' | translate }}</p>
+    <app-stepper-control
+      [steps]="stepperSteps()"
+      [linear]="false"
+      orientation="horizontal"
+      [showNavigation]="true"
+      [backLabel]="'CATALOG.previous' | translate"
+      [nextLabel]="'CATALOG.continue' | translate"
+      [finishLabel]="'CATALOG.save' | translate"
+      [formControl]="stepperControl"
+      (complete)="onStepperComplete()"
+    >
+      <ng-template appStepperStep [step]="0">
+        <div class="demo-fields">
+          <app-form-field
+            [label]="'CATALOG.fullName' | translate"
+            [field]="personalInfoGroup.fullName"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+            [showLabel]="true"
+            [isInline]="false"
+          >
+            <app-basic-input
+              [formField]="personalInfoGroup.fullName"
+              [placeholder]="'CATALOG.enterName' | translate"
+              autocomplete="name"
+            />
+          </app-form-field>
+          <app-form-field
+            [label]="'CATALOG.email' | translate"
+            [field]="personalInfoGroup.email"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+            [showLabel]="true"
+            [isInline]="false"
+          >
+            <app-basic-input
+              type="email"
+              [formField]="personalInfoGroup.email"
+              [placeholder]="'CATALOG.enterEmail' | translate"
+              autocomplete="email"
+            />
+          </app-form-field>
+        </div>
+      </ng-template>
+      <ng-template appStepperStep [step]="1">
+        <div class="demo-fields">
+          <app-form-field
+            [label]="'CATALOG.street' | translate"
+            [field]="addressDetailsGroup.streetAddress"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+            [showLabel]="true"
+            [isInline]="false"
+          >
+            <app-basic-input
+              [formField]="addressDetailsGroup.streetAddress"
+              [placeholder]="'CATALOG.street' | translate"
+              autocomplete="street-address"
+            />
+          </app-form-field>
+          <app-form-field
+            [label]="'CATALOG.city' | translate"
+            [field]="addressDetailsGroup.city"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+            [showLabel]="true"
+            [isInline]="false"
+          >
+            <app-basic-input
+              [formField]="addressDetailsGroup.city"
+              [placeholder]="'CATALOG.city' | translate"
+              autocomplete="address-level2"
+            />
+          </app-form-field>
+          <app-form-field
+            [label]="'CATALOG.postalCode' | translate"
+            [field]="addressDetailsGroup.postalCode"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+            [showLabel]="true"
+            [isInline]="false"
+          >
+            <app-basic-input
+              [formField]="addressDetailsGroup.postalCode"
+              [placeholder]="'CATALOG.postalCode' | translate"
+              autocomplete="postal-code"
+            />
+          </app-form-field>
+        </div>
+      </ng-template>
+      <ng-template appStepperStep [step]="2">
+        <dl class="review-summary">
+          <dt>{{ 'CATALOG.fullName' | translate }}</dt>
+          <dd>{{ stepperModel().personalInfo.fullName || ('CATALOG.none' | translate) }}</dd>
+          <dt>{{ 'CATALOG.email' | translate }}</dt>
+          <dd>{{ stepperModel().personalInfo.email || ('CATALOG.none' | translate) }}</dd>
+          <dt>{{ 'CATALOG.address' | translate }}</dt>
+          <dd>
+            {{ stepperModel().addressDetails.streetAddress }} {{ stepperModel().addressDetails.city }} {{ stepperModel().addressDetails.postalCode }}
+          </dd>
+        </dl>
+        <p class="demo-result">
+          {{ (stepperFormGroup().valid() ? 'CATALOG.ready' : 'CATALOG.fixFields') | translate }}
+        </p>
+      </ng-template>
+    </app-stepper-control>
+    <div class="demo-actions">
+      <app-button [label]="'CATALOG.reset' | translate" badgeSeverity="secondary" (click)="resetForm()" />
+    </div>
+    @if (completed()) {
+      <output class="demo-result" aria-live="polite">
+        {{ 'CATALOG.profileSaved' | translate }}
+      </output>
+    }
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.vertical' | translate }}</h3>
+    <p>{{ 'CATALOG.verticalCopy' | translate }}</p>
     <app-stepper-control
       [steps]="stepperSteps()"
       [linear]="true"
-      [orientation]="'vertical'"
-      [showNavigation]="true">
-
+      orientation="vertical"
+      [showNavigation]="true"
+      [backLabel]="'CATALOG.previous' | translate"
+      [nextLabel]="'CATALOG.continue' | translate"
+      [finishLabel]="'CATALOG.finish' | translate"
+      (complete)="verticalCompleted.set(true)"
+    >
       <ng-template appStepperStep [step]="0">
-        <div class="step-content-vertical">
-          <p>Complete step 1 before proceeding. This stepper enforces sequential completion.</p>
-        </div>
+        <p class="step-content">{{ 'CATALOG.verticalOne' | translate }}</p>
       </ng-template>
-
       <ng-template appStepperStep [step]="1">
-        <div class="step-content-vertical">
-          <p>Step 2 content. You can only reach here after completing step 1.</p>
-        </div>
+        <p class="step-content">{{ 'CATALOG.verticalTwo' | translate }}</p>
       </ng-template>
-
       <ng-template appStepperStep [step]="2">
-        <div class="step-content-vertical">
-          <p>Final step. Complete to finish the wizard.</p>
-        </div>
+        <p class="step-content">{{ 'CATALOG.verticalThree' | translate }}</p>
       </ng-template>
-
     </app-stepper-control>
-  </div>
-
-  <!-- Form Status Display -->
-  <div class="stepper-status">
-    <h3>Form Status</h3>
-    <div class="status-grid">
-      <div class="status-item">
-        <strong>Current Step:</strong> {{ stepperControl.value }}
-      </div>
-      <div class="status-item">
-        <strong>Form Valid:</strong>
-        <span [class.text-success]="stepperFormGroup().valid()" [class.text-danger]="!stepperFormGroup().valid()">
-          {{ stepperFormGroup().valid() ? 'Yes' : 'No' }}
-        </span>
-      </div>
-      <div class="status-item">
-        <strong>Personal Info Valid:</strong>
-        <span [class.text-success]="personalInfoGroup().valid()" [class.text-danger]="!personalInfoGroup().valid()">
-          {{ personalInfoGroup().valid() ? 'Yes' : 'No' }}
-        </span>
-      </div>
-      <div class="status-item">
-        <strong>Address Valid:</strong>
-        <span [class.text-success]="addressDetailsGroup().valid()" [class.text-danger]="!addressDetailsGroup().valid()">
-          {{ addressDetailsGroup().valid() ? 'Yes' : 'No' }}
-        </span>
-      </div>
-    </div>
-
-    <!-- Debug: Form Values (can be removed in production) -->
-    <details class="form-debug">
-      <summary>Debug: Form Values (JSON)</summary>
-      <pre>{{ stepperModel() | json }}</pre>
-    </details>
-
-    <!-- Reset Button -->
-    <div class="form-actions">
-      <button type="button" class="btn btn-secondary" (click)="resetForm()">
-        Reset Form
-      </button>
-    </div>
-  </div>
+    @if (verticalCompleted()) {
+      <output class="demo-result" aria-live="polite">
+        {{ 'CATALOG.finished' | translate }}
+      </output>
+    }
+  </section>
 </div>
