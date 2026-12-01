@@ -1,31 +1,39 @@
-<h2>Display</h2>
-
-<div class="display-grid">
-  <section class="display-card">
-    <h3>Icon avatar</h3>
-    <app-avatar
-      [iconType]="'icon'"
-      [icon]="'pi pi-user'"
-      [size]="'large'">
-    </app-avatar>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.display.title' | translate }}</h2>
+  <p>{{ 'CATALOG.displayCopy' | translate }}</p>
+</header>
+<div class="demo-grid">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.avatars' | translate }}</h3>
+    <p>{{ 'CATALOG.avatarsCopy' | translate }}</p>
+    <div class="demo-actions">
+      <app-avatar icon="pi pi-user" shape="circle" />
+      <app-avatar icon="pi pi-user" shape="circle" size="large" />
+      <app-avatar icon="pi pi-user" shape="square" size="xlarge" />
+      <app-avatar icon="" [label]="'CATALOG.initials' | translate" size="large" shape="circle" />
+    </div>
+    <p class="demo-result">{{ 'CATALOG.avatarSizes' | translate }}</p>
   </section>
-
-  <section class="display-card">
-    <h3>Image avatar</h3>
-    <app-avatar
-      [iconType]="'image'"
-      [imageUrl]="'https://i.pravatar.cc/100?img=12'"
-      [size]="'xlarge'">
-    </app-avatar>
-  </section>
-
-  <section class="display-card">
-    <h3>Avatar with badge</h3>
-    <app-avatar
-      [iconType]="'image'"
-      [imageUrl]="'https://i.pravatar.cc/100?img=32'"
-      [size]="'xlarge'"
-      [overlayBadge]="true">
-    </app-avatar>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.accordion' | translate }}</h3>
+    <p>{{ 'CATALOG.accordionCopy' | translate }}</p>
+    <p-accordion value="about">
+      <p-accordion-panel value="about">
+        <p-accordion-header>
+          {{ 'CATALOG.aboutTitle' | translate }}
+        </p-accordion-header>
+        <p-accordion-content>
+          <p>{{ 'CATALOG.aboutCopy' | translate }}</p>
+        </p-accordion-content>
+      </p-accordion-panel>
+      <p-accordion-panel value="keyboard">
+        <p-accordion-header>
+          {{ 'CATALOG.keyboardTitle' | translate }}
+        </p-accordion-header>
+        <p-accordion-content>
+          <p>{{ 'CATALOG.keyboardCopy' | translate }}</p>
+        </p-accordion-content>
+      </p-accordion-panel>
+    </p-accordion>
   </section>
 </div>

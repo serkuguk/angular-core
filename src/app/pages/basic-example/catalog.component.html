@@ -1,0 +1,22 @@
+<div class="catalog-shell">
+  <header class="catalog-header">
+    <div class="catalog-brand">
+      <i class="pi pi-objects-column" aria-hidden="true"></i>
+      <span>{{ 'CATALOG.library' | translate }}</span>
+    </div>
+    <h1>{{ 'CATALOG.title' | translate }}</h1>
+    <p>{{ 'CATALOG.intro' | translate }}</p>
+  </header>
+  <nav class="catalog-nav" [attr.aria-label]="'CATALOG.navigation' | translate">
+    <a routerLink="./" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact: true}">
+      {{ 'CATALOG.overview' | translate }}
+    </a>
+    @for (section of sections; track section.path) {
+      <a [routerLink]="section.path" routerLinkActive="is-active">
+        {{ 'CATALOG.sections.' + section.key + '.title' | translate }}
+      </a>
+    }
+  </nav>
+  <router-outlet />
+  <app-toast />
+</div>

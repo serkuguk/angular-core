@@ -1,0 +1,39 @@
+<section class="overview-intro">
+  <div>
+    <h2>{{ 'CATALOG.explore' | translate }}</h2>
+    <p>{{ 'CATALOG.exploreCopy' | translate }}</p>
+    <a class="overview-start" routerLink="forms">
+      {{ 'CATALOG.start' | translate }}
+      <i class="pi pi-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+  <div class="overview-playground">
+    <app-avatar icon="pi pi-user" size="large" shape="circle" />
+    <div>
+      <h3>{{ 'CATALOG.try' | translate }}</h3>
+      <p>{{ 'CATALOG.tryCopy' | translate }}</p>
+    </div>
+    <app-toggle [label]="'CATALOG.enabled' | translate" [(value)]="enabled" />
+    <app-button
+      [label]="'CATALOG.action' | translate"
+      icon="pi pi-check"
+      [disabled]="!enabled()"
+      (click)="clicks.set(clicks() + 1)"
+    />
+    <output aria-live="polite">
+      {{ 'CATALOG.clicks' | translate: {count: clicks()} }}
+    </output>
+  </div>
+</section>
+<div class="overview-sections">
+  @for (section of sections; track section.path) {
+    <a class="overview-section" [routerLink]="section.path">
+      <i [class]="section.icon" aria-hidden="true"></i>
+      <div>
+        <h3>{{ 'CATALOG.sections.' + section.key + '.title' | translate }}</h3>
+        <p>{{ 'CATALOG.sections.' + section.key + '.description' | translate }}</p>
+      </div>
+      <i class="pi pi-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  }
+</div>

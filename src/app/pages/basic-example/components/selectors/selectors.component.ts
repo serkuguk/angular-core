@@ -1,67 +1,31 @@
-import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
-import {CommonModule} from "@angular/common";
-import {ReactiveFormsModule} from "@angular/forms";
-import {Observable} from "rxjs";
-import {BasicDataInterface} from "@core/models/backend/basick-examples/tables.interface";
-import {select, Store} from "@ngrx/store";
-import * as basicExampleAction from "@pages/basic-example/store/basic-example.actions";
-import * as basicExampleSelector from "@pages/basic-example/store/basic-example.selectors";
-import {BasicSelectComponent, FormFieldComponent, MultiSelectComponent} from "springest";
-import {FormField, form} from "@angular/forms/signals";
-import {Value} from "@shared/types/frontend/types/control-item-interface";
+import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {FormField, form} from '@angular/forms/signals';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {BasicSelectComponent, FormFieldComponent, MultiSelectComponent, SegmentedControlComponent, Value} from 'springest';
 
 @Component({
-    selector: 'app-selectors',
-    providers: [],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    BasicSelectComponent,
-    MultiSelectComponent,
-    FormFieldComponent,
-    FormField,
-  ],
-    templateUrl: './selectors.component.html',
-    styleUrls: ['./selectors.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-selectors',
+  imports: [TranslatePipe, BasicSelectComponent, MultiSelectComponent, FormFieldComponent, FormField, SegmentedControlComponent],
+  templateUrl: './selectors.component.html',
+  styleUrl: './selectors.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SelectorsComponent implements OnInit {
-
-  public loading = signal<boolean | null>(false);
-  protected readonly optionList = computed(() => [
-    { name: 'New York', code: 'NY' },
-    { name: 'Rome', code: 'RM' },
-    { name: 'London', code: 'LDN' },
-    { name: 'Istanbul', code: 'IST' },
-    { name: 'Paris', code: 'PRS' }
+export class SelectorsComponent {
+  private readonly copy = toSignal(inject(TranslateService).stream('CATALOG'), {initialValue: {}});
+  readonly optionList = computed(() => [
+    {name: this.copy().rome, code: 'RM'}, {name: this.copy().london, code: 'LDN'}, {name: this.copy().paris, code: 'PRS'},
   ]);
-  protected readonly multiSelectOptions = computed(() => [
-    { label: 'Angular', value: 'angular' },
-    { label: 'RxJS', value: 'rxjs' },
-    { label: 'OptimusUI', value: 'optimus-ui' },
-    { label: 'NgRx', value: 'ngrx' }
+  readonly multiSelectOptions = computed(() => [
+    {label: this.copy().design, value: 'design'}, {label: this.copy().engineering, value: 'engineering'}, {label: this.copy().research, value: 'research'},
   ]);
-  public countries = signal<Observable<BasicDataInterface[]> | []>([]);
-  public basicDropdownData$: Observable<BasicDataInterface[] | null> | undefined;
-  private store: Store = inject(Store);
-  protected isInline = signal<boolean>(true);
-  protected readonly selectedStacks = signal<Value[]>(['angular', 'optimus-ui']);
-
-  ngOnInit(): void {
-
-
-    //this.loading.set(this.store.pipe(select(basicExampleSelector.getLoading)));
-    this.store.dispatch(basicExampleAction.dropdownInit());
-    this.countries.set(this.store.pipe(select(basicExampleSelector.getBasicDropdownData)));
-  }
-
-  public form = signal<{createdAt: string | null}>({
-      createdAt: null
-  });
-
-  public dropdownForm = form(this.form);
-
-  protected onStacksChanged(values: Value[]): void {
-    this.selectedStacks.set(values);
-  }
+  readonly plans = computed(() => [
+    {label: this.copy().monthly, value: 'monthly'}, {label: this.copy().yearly, value: 'yearly'},
+  ]);
+  readonly selectedStacks = signal<Value[]>(['design']);
+  readonly plan = signal<Value | null>('monthly');
+  readonly form = signal<{createdAt: string | null}>({createdAt: null});
+  readonly dropdownForm = form(this.form);
+  readonly selectedCity = computed(() => this.optionList().find(option => option.code === this.form().createdAt)?.name);
+  readonly selectedTeams = computed(() => this.multiSelectOptions().filter(option => this.selectedStacks().includes(option.value)).map(option => option.label).join(', '));
 }

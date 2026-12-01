@@ -1,7 +1,4 @@
 .sublevel-nav {
-  --sublevel-indent-step: 1rem;
-  --sublevel-base-indent: 0.75rem;
-
   list-style: none;
   margin-left: 0;
   padding-left: 0;
@@ -19,18 +16,24 @@
       background: transparent;
       font: inherit;
       text-align: left;
-      padding-left: calc(var(--sublevel-base-indent) + ((var(--sublevel-depth, 1) - 1) * var(--sublevel-indent-step)));
-      height: 2.2rem;
+      // ponytail: base indent is inherited from the host (inline menu indents under the parent label)
+      padding-left: calc(var(--sublevel-base-indent, 0.75rem) + ((var(--sublevel-depth, 1) - 1) * 1rem));
+      min-height: 2.2rem;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      line-height: 1.25;
+      margin-bottom: 0.125rem;
       color: #898989;
       text-decoration: none;
-      border-radius: 0.625rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
       transition: all .3s ease;
 
       .sublevel-link-icon {
-        font-size: 7px;
-        width: 0.85rem;
-        min-width: 0.85rem;
-        margin: 0 0.35rem 0 0;
+        font-size: 14px;
+        width: 1.25rem;
+        min-width: 1.25rem;
+        margin: 0 0.75rem 0 0;
         text-align: center;
       }
 
@@ -38,10 +41,21 @@
         margin: 0;
         padding-right: 0.5rem;
       }
+
+      .menu-collapse-icon {
+        font-size: 18px;
+        margin: auto 0.5rem auto auto;
+      }
     }
 
     .sublevel-nav-link:hover {
       color: #f3f3f3;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .sublevel-nav-link.active-sublevel {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.12);
     }
   }
 }
@@ -77,8 +91,4 @@
   to {
     opacity: 0;
   }
-}
-
-.active-sublevel {
-  color: #f3f3f3 !important;
 }

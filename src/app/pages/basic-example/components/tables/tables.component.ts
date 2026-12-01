@@ -1,90 +1,33 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
-import {CommonModule} from "@angular/common";
-
-import {Store} from "@ngrx/store";
-import {TableComponent} from "springest";
-import {basicColumns} from "@pages/basic-example/config/config-table";
-import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {PaginationComponent, TableColumn, TableComponent, TableRowUpdateEvent} from 'springest';
 
 @Component({
-    selector: 'app-tables',
-    providers: [],
-    imports: [
-        CommonModule,
-        TableComponent,
-        FormsModule,
-        ReactiveFormsModule
-    ],
-    templateUrl: './tables.component.html',
-    styleUrls: ['./tables.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-tables',
+  imports: [TranslatePipe, TableComponent, PaginationComponent],
+  templateUrl: './tables.component.html',
+  styleUrl: './tables.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TablesComponent implements OnInit {
-
-    /*public loading$: Observable<boolean | null> | undefined;
-    public basicTableData$: Observable<BasicDataInterface[] | null> | undefined;*/
-    public mockData: any[] = [];
-    private readonly store: Store = inject(Store);
-    private readonly cd: ChangeDetectorRef = inject(ChangeDetectorRef);
-
-    ngOnInit(): void {
-
-        this.mockData = [
-            {
-                id: 0,
-                FechaMesAnio: '01-01-2025',
-                Dia: 'Lunes',
-                Hora: 8,
-                Valor: '54,05'
-            },
-            {
-                id: 1,
-                FechaMesAnio: '01-01-2025',
-                Dia: 'Martes',
-                Hora: 10,
-                Valor: '32,10'
-            },
-            {
-                id: 2,
-                FechaMesAnio: '01-01-2025',
-                Dia: 'Miércoles',
-                Hora: 12,
-                Valor: '-5,1'
-            },
-            {
-                id: 3,
-                FechaMesAnio: '01-01-2025',
-                Dia: 'Jueves',
-                Hora: 16,
-                Valor: '75,00'
-            },
-            {
-                id: 4,
-                FechaMesAnio: '01-01-2025',
-                Dia: 'Viernes',
-                Hora: 20,
-                Valor: '12,34'
-            }
-        ];
-
-        /*this.loading$ = this.store.pipe(select(fromLoginSelectors.getLoading));
-        this.store.dispatch(basicExampleAction.tablesInit());
-        this.basicTableData$ = this.store.pipe(select(basicExampleSelector.getTableData));*/
-    }
-
-    protected readonly primeNgTableColumns = basicColumns.displayedColumns;
-
-    updateSelectedRow(row: any) {
-        const filteredRow = this.mockData.findIndex(rowData => rowData.id === row.data.id);
-        if (filteredRow === -1) return;
-
-        const newRowData = [...this.mockData];
-        row.data = {
-            ...row.data,
-            Valor: row.newValue
-        }
-        newRowData[filteredRow] = row.data;
-        this.mockData = newRowData;
-        this.cd.markForCheck();
-    }
+export class TablesComponent {
+  private readonly copy = toSignal(inject(TranslateService).stream('CATALOG'), {initialValue: {}});
+  readonly first = signal(0);
+  readonly rows = signal(5);
+  readonly records = signal(Array.from({length: 12}, (_, id) => ({id: id + 1, value: String(42 + id * 3)})));
+  readonly mockData = computed(() => this.records().map(row => ({...row, name: this.copy().project + ' ' + row.id, status: this.copy().active})));
+  readonly pageData = computed(() => this.mockData().slice(this.first(), this.first() + this.rows()));
+  readonly updated = signal(false);
+  readonly columns: TableColumn[] = [
+    {field: 'id', header: 'CATALOG.id', type: 'number', width: '5rem'},
+    {field: 'name', header: 'CATALOG.project', type: 'text'},
+    {field: 'status', header: 'CATALOG.status', type: 'text'},
+    {field: 'value', header: 'CATALOG.value', type: 'clickable', modificable: true},
+  ];
+  updateSelectedRow(event: TableRowUpdateEvent): void {
+    if (event.field !== 'value' || !String(event.newValue ?? '').trim()) return;
+    if (!this.records().some(row => row.id === event.data['id'])) return;
+    this.records.update(rows => rows.map(row => row.id === event.data['id'] ? {...row, value: String(event.newValue)} : row));
+    this.updated.set(true);
+  }
 }

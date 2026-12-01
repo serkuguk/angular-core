@@ -1,0 +1,78 @@
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.feedback.title' | translate }}</h2>
+  <p>{{ 'CATALOG.feedbackCopy' | translate }}</p>
+</header>
+<div class="demo-grid">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.dialogs' | translate }}</h3>
+    <p>{{ 'CATALOG.dialogsCopy' | translate }}</p>
+    <div class="demo-actions">
+      <app-button
+        [label]="'CATALOG.openDialog' | translate"
+        icon="pi pi-window-maximize"
+        (click)="visible.set(true)"
+      />
+      <button class="demo-button" type="button" (click)="confirm($event)">
+        {{ 'CATALOG.openConfirm' | translate }}
+      </button>
+    </div>
+    <output class="demo-result" aria-live="polite">
+      {{ result() | translate }}
+    </output>
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.toasts' | translate }}</h3>
+    <p>{{ 'CATALOG.toastsCopy' | translate }}</p>
+    <div class="demo-actions">
+      @for (variant of variants; track variant) {
+        <app-button
+          [label]="'CATALOG.toast.' + variant | translate"
+          [badgeSeverity]="variant === 'correct' ? 'success' : variant === 'error' ? 'danger' : variant"
+          (click)="notify(variant)"
+        />
+      }
+    </div>
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.contextHelp' | translate }}</h3>
+    <p>{{ 'CATALOG.contextHelpCopy' | translate }}</p>
+    <div class="demo-actions">
+      <button class="demo-button" type="button" [pTooltip]="'CATALOG.tooltipCopy' | translate" tooltipEvent="both">
+        {{ 'CATALOG.tooltip' | translate }}
+      </button>
+      <button class="demo-button" type="button" (click)="details.toggle($event)">
+        {{ 'CATALOG.popover' | translate }}
+      </button>
+    </div>
+    <p-popover #details>
+      <div class="popover-copy">
+        <h3>{{ 'CATALOG.details' | translate }}</h3>
+        <p>{{ 'CATALOG.popoverCopy' | translate }}</p>
+        <button class="demo-button" type="button" (click)="details.hide()">
+          {{ 'CATALOG.close' | translate }}
+        </button>
+      </div>
+    </p-popover>
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.progress' | translate }}</h3>
+    <p>{{ 'CATALOG.progressCopy' | translate }}</p>
+    <p-progress-spinner [ariaLabel]="'CATALOG.loading' | translate" [style]="{width: '3rem', height: '3rem'}" />
+  </section>
+</div>
+<app-dialog
+  [(visible)]="visible"
+  [header]="'CATALOG.reviewChanges' | translate"
+  [closeAriaLabel]="'CATALOG.close' | translate"
+>
+  <p>{{ 'CATALOG.confirmCopy' | translate }}</p>
+  <div dialogActions class="demo-actions">
+    <app-button
+      [label]="'CATALOG.cancel' | translate"
+      badgeSeverity="secondary"
+      (click)="visible.set(false); result.set('CATALOG.cancelled')"
+    />
+    <app-button [label]="'CATALOG.apply' | translate" (click)="apply()" />
+  </div>
+</app-dialog>
+<p-confirmpopup />

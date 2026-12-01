@@ -9,6 +9,7 @@ import {
   StepperStepDirective, Accordion, AccordionPanel, AccordionHeader, AccordionContent, Tooltip, Popover,
   ProgressSpinner, ConfirmPopup, ConfirmationService, ToastService, Value, TableColumn, StepConfig, ChartData
 } from 'springest';
+import {PetalLoaderComponent} from '@shared/components';
 
 @Component({
   selector: 'app-ui-preview',
@@ -18,7 +19,7 @@ import {
     SegmentedControlComponent, ButtonComponent, DialogComponent, ToastComponent,
     TableComponent, ChartsComponent, AvatarComponent, PaginationComponent,
     StepperControlComponent, StepperStepDirective, Accordion, AccordionPanel,
-    AccordionHeader, AccordionContent, Tooltip, Popover, ProgressSpinner, ConfirmPopup],
+    AccordionHeader, AccordionContent, Tooltip, Popover, ProgressSpinner, ConfirmPopup, PetalLoaderComponent],
   providers: [ConfirmationService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`
@@ -80,7 +81,7 @@ import {
       <button pTooltip="Keyboard tooltip" tooltipEvent="both">Tooltip</button>
       <button (click)="popover.toggle($event)">Popover</button><p-popover #popover>Popover content</p-popover>
       <button (click)="confirm($event)">Confirm action</button>
-      <p-progress-spinner ariaLabel="Loading" /><p-confirmpopup />
+      <p-progress-spinner ariaLabel="Loading" /><app-petal-loader /><p-confirmpopup />
     </section>
   `,
 })

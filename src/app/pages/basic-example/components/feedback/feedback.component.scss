@@ -1,0 +1,7 @@
+@use '../../catalog';
+.popover-copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 20rem;
+  line-height: 1.6;
+}

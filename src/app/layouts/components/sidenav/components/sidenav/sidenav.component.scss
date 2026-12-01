@@ -121,17 +121,28 @@
     .sidenav-nav-link {
       background-color: #fff;
       color: #263238;
+
+      .menu-collapse-icon {
+        color: #263238;
+      }
     }
   }
-}
 
-.active {
-  background-color: #fff;
-
-  .menu-collapse-icon,
-  .sidenav-link-icon,
-  .sidenav-link-text {
+  // Must out-rank `.sidenav-nav-item .sidenav-nav-link { background: transparent }`,
+  // otherwise the active item gets black text/icon on the dark background.
+  .sidenav-nav-item .sidenav-nav-link.active {
+    background-color: #fff;
     color: #000;
+
+    .menu-collapse-icon {
+      color: #000;
+    }
+  }
+
+  .sub-menu {
+    --sublevel-base-indent: 2.5rem;
+
+    margin-top: 0.375rem;
   }
 }
 

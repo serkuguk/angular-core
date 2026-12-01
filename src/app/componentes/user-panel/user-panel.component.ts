@@ -32,6 +32,7 @@ export class UserPanelComponent implements OnInit {
     public languages = languages;
     public userItems = userItems;
     public showPanel = signal<boolean>(false);
+    public lang = signal<string>(this.translate.getCurrentLang() ?? 'sp');
     private elementRef = inject(ElementRef);
 
     ngOnInit(): void {
@@ -58,6 +59,11 @@ export class UserPanelComponent implements OnInit {
         if (typeof this[methodName] === 'function') {
             (this[methodName] as Function).apply(this);
         }
+    }
+
+    public useLang(lang: string): void {
+        this.translate.use(lang);
+        this.lang.set(lang);
     }
 
     public logout(): void {

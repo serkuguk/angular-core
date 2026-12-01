@@ -1,117 +1,119 @@
-<h2>Forms</h2>
-
-<div class="forms-container">
-  <h1>{{'FORMS.FORM_TYPE.DYNAMIC' | translate}}</h1>
-
-  <div class="delivery-form">
-    <h3>{{'FORMS.HEADER_TITLE' | translate}}</h3>
-
-    <form (submit)="onSubmit($event)">
-          <app-form-field label="Type"
-                          [required]="true"
-                          [field]="form.type"
-                          [showLabel]="false"
-                          [isInline]="isInline">
-                    <app-basic-select [formField]="form.type"
-                      [items]="type()"
-                      optionValue="value"
-                    ></app-basic-select>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.forms.title' | translate }}</h2>
+  <p>{{ 'CATALOG.formsCopy' | translate }}</p>
+</header>
+<div class="demo-stack">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.profile' | translate }}</h3>
+    <p>{{ 'CATALOG.profileCopy' | translate }}</p>
+    <form novalidate (submit)="onSubmit($event)">
+      <div class="demo-fields">
+        <app-form-field
+          [label]="'CATALOG.accountType' | translate"
+          [field]="form.type"
+          [showLabel]="true"
+          [isInline]="false"
+          [submitted]="submitted()"
+          [errorMessages]="errors()"
+        >
+          <app-basic-select [formField]="form.type" [items]="type()" optionValue="value" placeholder="" />
+        </app-form-field>
+        <app-form-field
+          [label]="'CATALOG.name' | translate"
+          [field]="form.name"
+          [showLabel]="true"
+          [isInline]="false"
+          [submitted]="submitted()"
+          [errorMessages]="errors()"
+        >
+          <app-basic-input
+            [formField]="form.name"
+            [placeholder]="'CATALOG.enterName' | translate"
+            autocomplete="given-name"
+          />
+        </app-form-field>
+        @if (model().type === 'LEGAL') {
+          <app-form-field
+            [label]="'CATALOG.inn' | translate"
+            [field]="form.inn"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+          >
+            <app-basic-input [formField]="form.inn" [placeholder]="'CATALOG.enterInn' | translate" />
           </app-form-field>
-
-          <app-form-field label="Name"
-                          [required]="true"
-                          [field]="form.name"
-                          [showLabel]="false"
-                          [isInline]="isInline">
-            <app-basic-input [formField]="form.name"
-                       [placeholder]="'PAGES.LOGIN.USER' | translate"></app-basic-input>
+        } @else {
+          <app-form-field
+            [label]="'CATALOG.lastName' | translate"
+            [field]="form.lastName"
+            [submitted]="submitted()"
+            [errorMessages]="errors()"
+          >
+            <app-basic-input
+              [formField]="form.lastName"
+              [placeholder]="'CATALOG.enterLastName' | translate"
+              autocomplete="family-name"
+            />
           </app-form-field>
-
-          @if (model().type === 'LEGAL') {
-            <app-form-field label="Inn"
-                            [required]="true"
-                            [field]="form.inn"
-                            [showLabel]="false"
-                            [isInline]="isInline">
-              <app-basic-input [formField]="form.inn"
-                         [placeholder]="'Enter INN' | translate"></app-basic-input>
-            </app-form-field>
-          } @else {
-            <app-form-field label="Last Name"
-                            [required]="true"
-                            [field]="form.lastName"
-                            [showLabel]="false"
-                            [isInline]="isInline">
-              <app-basic-input [formField]="form.lastName"
-                         [placeholder]="'Enter Last Name' | translate"></app-basic-input>
-            </app-form-field>
-          }
-
-          <div class="delivery-title">
-            <h4 class="h6 mb16">Delivery period</h4>
-          </div>
-
-          <div>
-            <div class="delivery-title">
-              <h4 class="h6 mb16">Delivery address</h4>
-              <app-button
-                [label]="'Delivery address'"
-                (click)="addAddress()"></app-button>
-            </div>
-
-<!--            @for (group of form.controls.addresses.controls; track group; let i = $index) {-->
-<!--              <div class="form-grid" [formGroup]="group">-->
-
-<!--                  <app-form-field label="Name"-->
-<!--                                  [required]="true"-->
-<!--                                  [field]="group.controls.city"-->
-<!--                                  [showLabel]="false"-->
-<!--                                  [isInline]="isInline">-->
-<!--                    <app-input formControlName="city"-->
-<!--                               [placeholder]="'City' | translate"></app-input>-->
-<!--                  </app-form-field>-->
-
-<!--                  <app-form-field label="Name"-->
-<!--                                  [required]="true"-->
-<!--                                  [field]="group.controls.street"-->
-<!--                                  [showLabel]="false"-->
-<!--                                  [isInline]="isInline">-->
-<!--                    <app-input formControlName="street"-->
-<!--                               [placeholder]="'Street' | translate"></app-input>-->
-<!--                  </app-form-field>-->
-
-<!--                  <app-form-field label="Name"-->
-<!--                                  [required]="true"-->
-<!--                                  [field]="group.controls.building"-->
-<!--                                  [showLabel]="false"-->
-<!--                                  [isInline]="isInline">-->
-<!--                    <app-input formControlName="building"-->
-<!--                               [placeholder]="'Home' | translate"></app-input>-->
-<!--                  </app-form-field>-->
-
-<!--                  <app-form-field label="Name"-->
-<!--                                  [required]="true"-->
-<!--                                  [field]="group.controls.apartment"-->
-<!--                                  [showLabel]="false"-->
-<!--                                  [isInline]="isInline">-->
-<!--                    <app-input formControlName="apartment"-->
-<!--                               [placeholder]="'Apartment' | translate"></app-input>-->
-<!--                  </app-form-field>-->
-
-<!--                  <app-button [iconStart]="'@tui.trash'"-->
-<!--                              [size]="'m'"-->
-<!--                              (click)="deleteAddress(i)"-->
-<!--                  ></app-button>-->
-<!--              </div>-->
-<!--            }-->
-          </div>
-
-          <app-button
-            [label]="'Confirm' | translate"
-            [type]="'submit'">
-          </app-button>
-
-      </form>
-    <pre>Last Name {{nameFromInput()}}</pre>
-  </div>
+        }
+      </div>
+      <div class="demo-actions">
+        <app-button type="submit" [label]="'CATALOG.saveProfile' | translate" icon="pi pi-check" />
+        <app-button [label]="'CATALOG.reset' | translate" badgeSeverity="secondary" (click)="reset()" />
+      </div>
+      @if (submitted()) {
+        <output class="demo-result" aria-live="polite">
+          {{ (saved() ? 'CATALOG.profileSaved' : 'CATALOG.fixFields') | translate }}
+        </output>
+      }
+    </form>
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.inputs' | translate }}</h3>
+    <p>{{ 'CATALOG.inputsCopy' | translate }}</p>
+    <div class="demo-fields">
+      <app-password-input
+        [(value)]="password"
+        [placeholder]="'CATALOG.password' | translate"
+        [ariaLabel]="'CATALOG.password' | translate"
+        autocomplete="new-password"
+        [feedback]="false"
+      />
+      <app-basic-input
+        type="number"
+        [(value)]="quantity"
+        [label]="'CATALOG.quantity' | translate"
+        [min]="0"
+        [step]="1"
+      />
+      <app-input-number
+        [(value)]="price"
+        [label]="'CATALOG.price' | translate"
+        mode="currency"
+        currency="EUR"
+        [locale]="copy().locale"
+        [min]="0"
+        [maxFractionDigits]="2"
+      />
+    </div>
+    <div class="demo-fields">
+      <app-textarea
+        [(value)]="note"
+        [label]="'CATALOG.note' | translate"
+        [rows]="4"
+        [placeholder]="'CATALOG.notePlaceholder' | translate"
+      />
+      <div class="demo-stack">
+        <app-file-picker
+          [(value)]="files"
+          [label]="'CATALOG.attachments' | translate"
+          accept=".pdf,image/*"
+          [multiple]="true"
+        />
+        <p>{{ 'CATALOG.localFiles' | translate }}</p>
+      </div>
+    </div>
+    <output class="demo-result" aria-live="polite">
+      {{ 'CATALOG.inputSummary' | translate: {quantity: formattedQuantity(), price: formattedPrice(), count: files().length} }}
+    </output>
+  </section>
 </div>

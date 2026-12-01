@@ -1,7 +1,9 @@
 import {TestBed} from '@angular/core/testing';
+import {provideTranslateService} from '@ngx-translate/core';
 import {StepperComponent} from './stepper.component';
 
 describe('StepperComponent', () => {
+  beforeEach(() => TestBed.configureTestingModule({providers: [provideTranslateService()]}));
   it('creates the signal-form stepper with three steps', () => {
     const fixture = TestBed.createComponent(StepperComponent);
     const component = fixture.componentInstance;

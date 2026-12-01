@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
-import {provideMockStore} from '@ngrx/store/testing';
-import {getBasicDropdownData} from '@pages/basic-example/store/basic-example.selectors';
+import {provideTranslateService, TranslateService} from '@ngx-translate/core';
+import {readFileSync} from 'node:fs';
 import {SelectorsComponent} from './selectors.component';
 
 describe('SelectorsComponent with the packaged select', () => {
@@ -12,12 +12,22 @@ describe('SelectorsComponent with the packaged select', () => {
   it('stores the selected code and propagates actual blur to the signal form', async () => {
     TestBed.configureTestingModule({
       imports: [SelectorsComponent],
-      providers: [provideMockStore({selectors: [{selector: getBasicDropdownData, value: []}]})],
+      providers: [provideTranslateService()],
     });
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('en', JSON.parse(readFileSync('src/assets/i18n/en.json', 'utf8')));
+    translate.use('en');
     const fixture = TestBed.createComponent(SelectorsComponent);
     fixture.detectChanges();
     await fixture.whenStable();
     const select: HTMLElement = fixture.nativeElement.querySelector('p-select');
+    expect(select.querySelector('.p-select-label')?.textContent?.trim()).toBe('');
+    const cityLabel: HTMLElement = fixture.nativeElement.querySelector('app-form-field label');
+    expect(cityLabel.textContent?.trim()).toBe('City');
+    fixture.componentInstance.selectedStacks.set([]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('p-multiselect .p-multiselect-label')?.textContent?.trim()).toBe('Choose teams');
     select.click();
     fixture.detectChanges();
     await fixture.whenStable();

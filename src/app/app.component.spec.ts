@@ -13,7 +13,7 @@ describe('AppComponent', () => {
       imports: [AppComponent],
       providers: [
         provideMockStore({selectors: [{selector: getIsAuthenticated, value: true}]}),
-        {provide: Router, useValue: {events: events.asObservable()}},
+        {provide: Router, useValue: {events: events.asObservable(), currentNavigation: () => null}},
       ],
     });
     TestBed.overrideComponent(AppComponent, {set: {template: ''}});
