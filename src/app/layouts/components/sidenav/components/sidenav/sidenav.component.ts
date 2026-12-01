@@ -12,7 +12,9 @@ import {
   ElementRef,
   output
 } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import {SublevelMenuComponent} from "@app/layouts";
 import {ISideNavToggle} from "@layouts/components/sidenav/interfaces/side-nav-toggle.interface";
 import {navabarData} from "@layouts/components/sidenav/nav-data";
@@ -47,6 +49,10 @@ export class SidenavComponent implements OnInit, OnDestroy {
 
   public router: Router = inject(Router);
   private readonly elementRef = inject(ElementRef);
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(filter(e => e instanceof NavigationEnd), map(() => this.router.url)),
+    {initialValue: this.router.url},
+  );
 
   public isMobile = computed(() => this.screenWidth() <= 768);
   public isExpanded = computed(() => this.collapsed() || (this.isMobile() && this.mobileOpen()));
@@ -131,7 +137,7 @@ export class SidenavComponent implements OnInit, OnDestroy {
   }
 
   public getActiveClass(item: INavbarData): string {
-    return this.router.url.includes(item.routerLink) ? 'active' : '';
+    return this.currentUrl().includes(item.routerLink) ? 'active' : '';
   }
 
   public handleClick(item: INavbarData): void {

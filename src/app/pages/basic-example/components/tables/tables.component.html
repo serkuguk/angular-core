@@ -1,24 +1,31 @@
-<section class="tables-demo">
-  <header class="tables-demo__header">
-    <h2>Tables</h2>
-    <p>Editable data tables with lighter headers, softer row contrast, and clearer row actions.</p>
-  </header>
-
-  <section class="tables-panel">
-    <div class="tables-panel__header">
-      <div>
-        <h3>Editable Table</h3>
-        <p>Inline row editing with sortable columns and compact actions.</p>
-      </div>
-    </div>
-
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.tables.title' | translate }}</h2>
+  <p>{{ 'CATALOG.tablesCopy' | translate }}</p>
+</header>
+<section class="demo-panel">
+  <h3>{{ 'CATALOG.editable' | translate }}</h3>
+  <p>{{ 'CATALOG.editableCopy' | translate }}</p>
+  <div class="table-preview">
     <app-table
-      [dataSource]="mockData"
-      [dataSourceColumns]="primeNgTableColumns"
-      [paginator]="true"
-      [iconColor]="'orangered'"
-      [iconClass]="'fa fa-exclamation-triangle'"
+      [dataSource]="pageData()"
+      [dataSourceColumns]="columns"
+      [paginator]="false"
+      editableFieldName="value"
+      [showIconCondition]="false"
+      [msgTooltip]="'CATALOG.editValue' | translate"
       (rowUpdate)="updateSelectedRow($event)"
-    ></app-table>
-  </section>
+    />
+  </div>
+  <app-pagination
+    [(first)]="first"
+    [(rows)]="rows"
+    [totalRecords]="records().length"
+    [rowsPerPageOptions]="[5, 10]"
+  />
+  <output class="demo-result" aria-live="polite">
+    {{ 'CATALOG.pageSummary' | translate: {start: first() + 1, end: first() + pageData().length, total: records().length} }}
+    @if (updated()) {
+      — {{ 'CATALOG.valueSaved' | translate }}
+    }
+  </output>
 </section>

@@ -26,3 +26,13 @@ main {
 footer {
   flex-shrink: 0;
 }
+
+.route-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background-color: rgba(255, 255, 255, 0.7);
+  --petal-loader-size: 6rem;
+}

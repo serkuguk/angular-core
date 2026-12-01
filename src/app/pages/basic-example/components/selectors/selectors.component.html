@@ -1,45 +1,55 @@
-<section class="selectors-demo">
-  <header class="selectors-demo__header">
-    <h2>Dropdowns</h2>
-    <p>Select controls share the same spacing, focus rings, and neutral surfaces as the rest of the showcase.</p>
-  </header>
-
-  <div class="dropdowns-container">
-    <section class="dropdowns-container__item">
-      <h3>Basic dropdown</h3>
-      <p>Single-selection control for compact form layouts.</p>
-
-      <app-form-field
-        label="Type"
-        [required]="true"
-        [field]="dropdownForm.createdAt"
-        [showLabel]="false"
-        [isInline]="isInline()">
-        <app-basic-select
-          [items]="optionList()"
-          [formField]="dropdownForm.createdAt"
-          optionValue="code"
-        >
-        </app-basic-select>
-      </app-form-field>
-    </section>
-
-    <section class="dropdowns-container__item">
-      <h3>Multi select</h3>
-      <p>Useful when the user needs to choose several entities in one field.</p>
-
-      <app-multi-select
-        [items]="multiSelectOptions()"
-        [placeholder]="'Select technologies'"
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.selects.title' | translate }}</h2>
+  <p>{{ 'CATALOG.selectsCopy' | translate }}</p>
+</header>
+<div class="demo-grid">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.single' | translate }}</h3>
+    <p>{{ 'CATALOG.singleCopy' | translate }}</p>
+    <app-form-field
+      [label]="'CATALOG.city' | translate"
+      [field]="dropdownForm.createdAt"
+      [showLabel]="true"
+      [isInline]="false"
+    >
+      <app-basic-select
+        [items]="optionList()"
+        [formField]="dropdownForm.createdAt"
+        optionValue="code"
+        placeholder=""
         [showClear]="true"
-        [filter]="true"
-        [value]="selectedStacks()"
-        (changed)="onStacksChanged($event)"
       />
-
-      <p class="dropdowns-container__hint">
-        Selected: {{ selectedStacks().join(', ') || 'none' }}
-      </p>
-    </section>
-  </div>
-</section>
+    </app-form-field>
+    <output class="demo-result" aria-live="polite">
+      {{ 'CATALOG.selected' | translate }}: {{ selectedCity() || ('CATALOG.none' | translate) }}
+    </output>
+  </section>
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.multiple' | translate }}</h3>
+    <p>{{ 'CATALOG.multipleCopy' | translate }}</p>
+    <app-multi-select
+      [items]="multiSelectOptions()"
+      [placeholder]="'CATALOG.chooseTeams' | translate"
+      [ariaLabel]="'CATALOG.chooseTeams' | translate"
+      [showClear]="true"
+      [filter]="true"
+      [(value)]="selectedStacks"
+    />
+    <output class="demo-result" aria-live="polite">
+      {{ 'CATALOG.selected' | translate }}: {{ selectedTeams() || ('CATALOG.none' | translate) }}
+    </output>
+  </section>
+  <section class="demo-panel demo-stack">
+    <h3>{{ 'CATALOG.segmented' | translate }}</h3>
+    <app-segmented-control [label]="'CATALOG.billing' | translate" [items]="plans()" [(value)]="plan" />
+    <app-segmented-control
+      [label]="'CATALOG.cardChoice' | translate"
+      [items]="plans()"
+      [(value)]="plan"
+      variant="cards"
+    />
+    <output class="demo-result" aria-live="polite">
+      {{ (plan() === 'monthly' ? 'CATALOG.monthly' : 'CATALOG.yearly') | translate }}
+    </output>
+  </section>
+</div>

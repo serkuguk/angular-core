@@ -1,9 +1,5 @@
-.charts-container  {
-  &__item {
-    margin-top: 1.5rem;
-  }
-}
-
-h2 {
-  margin-top: 7rem;
+@use '../../catalog';
+.chart-preview {
+  height: 24rem;
+  position: relative;
 }

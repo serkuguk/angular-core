@@ -1,14 +1,15 @@
-import {Component, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, signal} from '@angular/core';
 import {
   BasicInputComponent,
   FormFieldComponent,
-  StepChangeEvent,
+  ButtonComponent,
   StepConfig,
   StepperControlComponent,
   StepperStepDirective
 } from "springest";
 import {FormControl, ReactiveFormsModule} from "@angular/forms";
-import {JsonPipe} from "@angular/common";
+import {TranslatePipe, TranslateService} from "@ngx-translate/core";
+import {toSignal} from "@angular/core/rxjs-interop";
 import {FormField, form, required, minLength, email, pattern, submit} from "@angular/forms/signals";
 
 /**
@@ -32,13 +33,15 @@ interface StepperFormData {
     StepperControlComponent,
     StepperStepDirective,
     ReactiveFormsModule,
-    JsonPipe,
+    TranslatePipe,
+    ButtonComponent,
     FormFieldComponent,
     BasicInputComponent,
     FormField
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepperComponent {
 
@@ -69,13 +72,15 @@ export class StepperComponent {
     pattern(p.addressDetails.postalCode, /^\d{5}(-\d{4})?$/);
   });
 
-  /**
-   * Configuration for the stepper steps
-   */
-  public stepperSteps = signal<StepConfig[]>([
-    { value: 0, label: 'Personal Info', icon: 'pi pi-user' },
-    { value: 1, label: 'Address Details', icon: 'pi pi-map-marker' },
-    { value: 2, label: 'Review & Submit', icon: 'pi pi-check' }
+  readonly copy = toSignal(inject(TranslateService).stream('CATALOG'), {initialValue: {}});
+  readonly completed = signal(false);
+  readonly verticalCompleted = signal(false);
+  readonly submitted = signal(false);
+  readonly errors = computed(() => ({required: this.copy().required, minLength: this.copy().minLength, email: this.copy().emailError, pattern: this.copy().postalError}));
+  readonly stepperSteps = computed<StepConfig[]>(() => [
+    {value: 0, label: this.copy().personal, icon: 'pi pi-user'},
+    {value: 1, label: this.copy().address, icon: 'pi pi-map-marker'},
+    {value: 2, label: this.copy().review, icon: 'pi pi-check'},
   ]);
 
   /**
@@ -92,44 +97,22 @@ export class StepperComponent {
     return this.stepperFormGroup.addressDetails;
   }
 
-  /**
-   * Handle stepper step change event
-   */
-  onStepChange(event: StepChangeEvent): void {
-    console.log('Step changed:', event);
-    console.log('Current form values:', this.stepperModel());
-  }
-
-  /**
-   * Handle stepper completion
-   */
-  onStepperComplete(): void {
-    console.log('Stepper completed!');
-
-    submit(this.stepperFormGroup, async () => {
-      console.log('Form is valid. Submitting data:', this.stepperModel());
-      // Here you would typically send the data to a service/API
-      this.submitForm();
-    });
-  }
-
-  /**
-   * Submit the form data
-   */
-  private submitForm(): void {
-    const formData = this.stepperModel();
-    console.log('Submitting form data:', formData);
-    // TODO: Integrate with NgRx store or API service
+  async onStepperComplete(): Promise<void> {
+    this.submitted.set(true);
+    this.completed.set(false);
+    await submit(this.stepperFormGroup, async () => {this.completed.set(true);});
   }
 
   /**
    * Reset the form to initial state
    */
   public resetForm(): void {
-    this.stepperModel.set({
+    this.stepperFormGroup().reset({
       personalInfo: {fullName: '', email: ''},
       addressDetails: {streetAddress: '', city: '', postalCode: ''}
     });
     this.stepperControl.setValue(0);
+    this.completed.set(false);
+    this.submitted.set(false);
   }
 }

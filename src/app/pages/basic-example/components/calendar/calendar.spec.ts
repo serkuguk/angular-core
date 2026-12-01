@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import {provideTranslateService} from '@ngx-translate/core';
 import { CalendarExampleComponent } from './calendar';
 
 describe('CalendarExampleComponent', () => {
@@ -8,7 +9,8 @@ describe('CalendarExampleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CalendarExampleComponent]
+      imports: [CalendarExampleComponent],
+      providers: [provideTranslateService()]
     })
     .compileComponents();
 

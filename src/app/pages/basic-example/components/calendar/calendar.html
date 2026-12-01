@@ -1,35 +1,35 @@
-<section class="calendar-demo">
-  <header class="calendar-demo__header">
-    <h2>Calendar</h2>
-    <p>Date input now uses the same visual system as the form and select examples.</p>
-  </header>
-
-  <section class="calendar-card">
-    <h3>Signal Form + Calendar</h3>
-    <p class="calendar-card__copy">Choose a date and trigger the demo actions with the shared button component.</p>
-
-    <app-form-field label="Date init"
-                    [required]="true"
-                    [field]="myForm.createdAt"
-                    [showLabel]="true"
-                    [isInline]="true">
-        <global-calendar
-          [formField]="myForm.createdAt"
-          placeholder="Date"
-          [minDate]="minDate"
-          [maxDate]="maxDate"
-          (changed)="onDateChanged($event)"
-          (closed)="onClosed()"
-        ></global-calendar>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.calendar.title' | translate }}</h2>
+  <p>{{ 'CATALOG.calendarCopy' | translate }}</p>
+</header>
+<section class="demo-panel">
+  <h3>{{ 'CATALOG.schedule' | translate }}</h3>
+  <p>{{ 'CATALOG.scheduleCopy' | translate }}</p>
+  <div class="demo-fields">
+    <app-form-field
+      [label]="'CATALOG.date' | translate"
+      [field]="myForm.createdAt"
+      [showLabel]="true"
+      [isInline]="false"
+      [submitted]="submitted()"
+      [errorMessages]="{required: ('CATALOG.required' | translate)}"
+    >
+      <global-calendar
+        [formField]="myForm.createdAt"
+        [placeholder]="'CATALOG.chooseDate' | translate"
+        [minDate]="minDate"
+        [maxDate]="maxDate"
+      />
     </app-form-field>
-
-    <div class="calendar-card__actions">
-      <app-button [label]="'Reset'" (click)="reset()"></app-button>
-      <app-button [label]="'Submit'" (click)="submit()"></app-button>
-    </div>
-
-    <div class="calendar-card__result">
-      Selected date: {{ formModel().createdAt | json }}
-    </div>
-  </section>
+  </div>
+  <div class="demo-actions">
+    <app-button [label]="'CATALOG.confirmDate' | translate" (click)="submit()" />
+    <app-button [label]="'CATALOG.reset' | translate" badgeSeverity="secondary" (click)="reset()" />
+  </div>
+  <output class="demo-result" aria-live="polite">
+    {{ 'CATALOG.selected' | translate }}: {{ formattedDate() }}
+    @if (saved()) {
+      — {{ 'CATALOG.dateSaved' | translate }}
+    }
+  </output>
 </section>

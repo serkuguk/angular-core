@@ -20,3 +20,9 @@
     </footer>
   </div>
 </div>
+
+@if (isNavigating()) {
+  <div class="route-loader">
+    <app-petal-loader></app-petal-loader>
+  </div>
+}

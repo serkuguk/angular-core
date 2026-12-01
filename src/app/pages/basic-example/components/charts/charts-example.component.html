@@ -1,9 +1,12 @@
-<h2>Charts</h2>
-
-<div class="charts-container">
-  <app-charts
-    [data]="chartData"
-    [options]="chartOptions"
-  >
-  </app-charts>
-</div>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.charts.title' | translate }}</h2>
+  <p>{{ 'CATALOG.chartsCopy' | translate }}</p>
+</header>
+<section class="demo-panel">
+  <h3>{{ 'CATALOG.performance' | translate }}</h3>
+  <p>{{ 'CATALOG.performanceCopy' | translate }}</p>
+  <div class="chart-preview" role="img" [attr.aria-label]="'CATALOG.chartSummary' | translate">
+    <app-charts [data]="chartData()" [options]="chartOptions" />
+  </div>
+  <p class="demo-result">{{ 'CATALOG.chartSummary' | translate }}</p>
+</section>

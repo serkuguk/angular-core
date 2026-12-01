@@ -1,18 +1,51 @@
-<section class="buttons-demo">
-  <header class="buttons-demo__header">
-    <h2>Buttons</h2>
-    <p>Primary actions and toggle controls styled for the current product UI.</p>
-  </header>
-
-<h3>Checkbox Example</h3>
-<div class="table-container">
-  <div class="table-container__item">
-    <app-checkbox
-      [(value)]="esMenorEdad"
-      [label]="'Tienes menor edad?'"
-      (changed)="onCheckboxChanged($event)"
-    />
-    <p>Valor actual: {{ esMenorEdad ? 'Sí' : 'No' }}</p>
-  </div>
+<header class="demo-heading">
+  <h2>{{ 'CATALOG.sections.buttons.title' | translate }}</h2>
+  <p>{{ 'CATALOG.buttonsCopy' | translate }}</p>
+</header>
+<div class="demo-grid">
+  <section class="demo-panel">
+    <h3>{{ 'CATALOG.actions' | translate }}</h3>
+    <p>{{ 'CATALOG.actionsCopy' | translate }}</p>
+    <div class="demo-actions">
+      <app-button [label]="'CATALOG.primary' | translate" icon="pi pi-plus" (click)="clicks.set(clicks() + 1)" />
+      <app-button
+        [label]="'CATALOG.secondary' | translate"
+        badgeSeverity="secondary"
+        (click)="clicks.set(clicks() + 1)"
+      />
+      <app-button
+        [label]="'CATALOG.success' | translate"
+        badgeSeverity="success"
+        icon="pi pi-check"
+        (click)="clicks.set(clicks() + 1)"
+      />
+      <app-button
+        [label]="'CATALOG.danger' | translate"
+        badgeSeverity="danger"
+        (click)="clicks.set(clicks() + 1)"
+      />
+      <app-button
+        icon="pi pi-heart"
+        [rounded]="true"
+        [aria]="{'aria-label': ('CATALOG.favorite' | translate)}"
+        (click)="clicks.set(clicks() + 1)"
+      />
+    </div>
+    <output class="demo-result" aria-live="polite">
+      {{ 'CATALOG.clicks' | translate: {count: clicks()} }}
+    </output>
+  </section>
+  <section class="demo-panel demo-stack">
+    <h3>{{ 'CATALOG.states' | translate }}</h3>
+    <app-toggle [label]="'CATALOG.loading' | translate" [(value)]="loading" />
+    <div class="demo-actions">
+      <app-button [label]="'CATALOG.save' | translate" [loading]="loading()" (click)="clicks.set(clicks() + 1)" />
+      <app-button [label]="'CATALOG.disabled' | translate" [disabled]="true" />
+    </div>
+    <app-checkbox [label]="'CATALOG.agree' | translate" [(value)]="checked" />
+    <app-toggle [label]="'CATALOG.notifications' | translate" [(value)]="enabled" />
+    <output class="demo-result" aria-live="polite">
+      {{ (checked() ? 'CATALOG.accepted' : 'CATALOG.notAccepted') | translate }} · {{ (enabled() ? 'CATALOG.notificationsOn' : 'CATALOG.notificationsOff') | translate }}
+    </output>
+  </section>
 </div>
-</section>
